@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AgentAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>ObjectCreationAction</fullName>
+    <label>Create Salesforce Object</label>
+    <description>Creates custom Salesforce objects from natural language prompts with AI assistance</description>
+    <actionType>Flow</actionType>
+    <flowDefinition>AgentforceObjectSession</flowDefinition>
+    <isActive>true</isActive>
+    <inputParameters>
+        <name>userMessage</name>
+        <label>User Message</label>
+        <description>Natural language prompt for object creation</description>
+        <dataType>Text</dataType>
+        <isRequired>true</isRequired>
+    </inputParameters>
+    <inputParameters>
+        <name>sessionId</name>
+        <label>Session ID</label>
+        <description>Session identifier for conversation continuity</description>
+        <dataType>Text</dataType>
+        <isRequired>false</isRequired>
+    </inputParameters>
+    <inputParameters>
+        <name>conversationHistory</name>
+        <label>Conversation History</label>
+        <description>Previous conversation context</description>
+        <dataType>Text</dataType>
+        <isRequired>false</isRequired>
+    </inputParameters>
+    <inputParameters>
+        <name>previewJson</name>
+        <label>Preview JSON</label>
+        <description>Object preview data for modifications</description>
+        <dataType>Text</dataType>
+        <isRequired>false</isRequired>
+    </inputParameters>
+    <outputParameters>
+        <name>responseMessage</name>
+        <label>Response Message</label>
+        <description>Result message from object creation</description>
+        <dataType>Text</dataType>
+    </outputParameters>
+    <outputParameters>
+        <name>outputPreviewJson</name>
+        <label>Preview JSON Output</label>
+        <description>Generated object structure in JSON format</description>
+        <dataType>Text</dataType>
+    </outputParameters>
+    <outputParameters>
+        <name>outputSessionId</name>
+        <label>Session ID Output</label>
+        <description>Session identifier for next interaction</description>
+        <dataType>Text</dataType>
+    </outputParameters>
+    <outputParameters>
+        <name>success</name>
+        <label>Success</label>
+        <description>Whether the operation was successful</description>
+        <dataType>Boolean</dataType>
+    </outputParameters>
+</AgentAction>

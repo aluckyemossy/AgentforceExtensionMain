@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AgentAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>AgentforceNativeActions</fullName>
+    <label>Agentforce Native Extension</label>
+    <description>Native Agentforce actions for direct Apex method invocation</description>
+    <actionType>Apex</actionType>
+    <apexClass>AgentforceExtension</apexClass>
+    <isActive>true</isActive>
+    <methods>
+        <name>createObjectFromPrompt</name>
+        <label>Create Object From Prompt</label>
+        <description>Creates Salesforce object from natural language prompt</description>
+        <inputParameters>
+            <name>prompt</name>
+            <label>Prompt</label>
+            <description>Natural language description of the object to create</description>
+            <dataType>Text</dataType>
+            <isRequired>true</isRequired>
+        </inputParameters>
+        <outputParameters>
+            <name>result</name>
+            <label>Result</label>
+            <description>Creation result message</description>
+            <dataType>Text</dataType>
+        </outputParameters>
+    </methods>
+    <methods>
+        <name>createObjectWithSession</name>
+        <label>Create Object With Session</label>
+        <description>Creates object with session continuity for modifications</description>
+        <inputParameters>
+            <name>prompt</name>
+            <label>Prompt</label>
+            <description>Natural language prompt or modification request</description>
+            <dataType>Text</dataType>
+            <isRequired>true</isRequired>
+        </inputParameters>
+        <inputParameters>
+            <name>sessionId</name>
+            <label>Session ID</label>
+            <description>Session identifier for conversation continuity</description>
+            <dataType>Text</dataType>
+            <isRequired>false</isRequired>
+        </inputParameters>
+        <inputParameters>
+            <name>conversationHistory</name>
+            <label>Conversation History</label>
+            <description>Previous conversation context in JSON format</description>
+            <dataType>Text</dataType>
+            <isRequired>false</isRequired>
+        </inputParameters>
+        <outputParameters>
+            <name>result</name>
+            <label>Result</label>
+            <description>Object creation or modification result</description>
+            <dataType>Text</dataType>
+        </outputParameters>
+    </methods>
+</AgentAction>

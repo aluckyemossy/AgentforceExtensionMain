@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<AgentAction xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>UserManagementAction</fullName>
+    <label>Manage Users and Permissions</label>
+    <description>Handles user creation, permission set management, and user operations through natural language</description>
+    <actionType>Flow</actionType>
+    <flowDefinition>AgentforceUserManagement</flowDefinition>
+    <isActive>true</isActive>
+    <inputParameters>
+        <name>userMessage</name>
+        <label>User Message</label>
+        <description>Natural language command for user management operations</description>
+        <dataType>Text</dataType>
+        <isRequired>true</isRequired>
+    </inputParameters>
+    <inputParameters>
+        <name>objectName</name>
+        <label>Object Name</label>
+        <description>Name of object for deletion operations</description>
+        <dataType>Text</dataType>
+        <isRequired>false</isRequired>
+    </inputParameters>
+    <inputParameters>
+        <name>userId</name>
+        <label>User ID</label>
+        <description>Salesforce User ID for operations</description>
+        <dataType>Text</dataType>
+        <isRequired>false</isRequired>
+    </inputParameters>
+    <inputParameters>
+        <name>permissionSetName</name>
+        <label>Permission Set Name</label>
+        <description>Name of permission set for assignment/removal</description>
+        <dataType>Text</dataType>
+        <isRequired>false</isRequired>
+    </inputParameters>
+    <inputParameters>
+        <name>firstName</name>
+        <label>First Name</label>
+        <description>First name for user creation</description>
+        <dataType>Text</dataType>
+        <isRequired>false</isRequired>
+    </inputParameters>
+    <inputParameters>
+        <name>lastName</name>
+        <label>Last Name</label>
+        <description>Last name for user creation</description>
+        <dataType>Text</dataType>
+        <isRequired>false</isRequired>
+    </inputParameters>
+    <inputParameters>
+        <name>email</name>
+        <label>Email</label>
+        <description>Email address for user creation</description>
+        <dataType>Text</dataType>
+        <isRequired>false</isRequired>
+    </inputParameters>
+    <inputParameters>
+        <name>profileName</name>
+        <label>Profile Name</label>
+        <description>Profile name for user creation</description>
+        <dataType>Text</dataType>
+        <isRequired>false</isRequired>
+    </inputParameters>
+    <outputParameters>
+        <name>responseMessage</name>
+        <label>Response Message</label>
+        <description>Result message from user management operation</description>
+        <dataType>Text</dataType>
+    </outputParameters>
+</AgentAction>
