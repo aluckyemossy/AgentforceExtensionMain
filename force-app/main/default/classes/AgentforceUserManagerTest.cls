@@ -325,4 +325,91 @@ public class AgentforceUserManagerTest {
             System.assertNotEquals(null, response.result);
         }
     }
+    
+    @IsTest
+    static void testCreateUserWithEmailCleanup() {
+        AgentforceUserManager.UserManagementRequest request = new AgentforceUserManager.UserManagementRequest();
+        request.operation = 'create user';
+        request.firstName = 'Email';
+        request.lastName = 'TestUser';
+        request.email = 'mailto:emailtest' + DateTime.now().getTime() + '@test.com';
+        request.profileName = 'Chatter Free User';
+        
+        Test.startTest();
+        List<AgentforceUserManager.UserManagementResponse> responses = 
+            AgentforceUserManager.handleUserOperations(new List<AgentforceUserManager.UserManagementRequest>{request});
+        Test.stopTest();
+        
+        System.assertEquals(1, responses.size());
+        System.assertEquals(true, responses[0].success);
+        System.assert(responses[0].result.contains('SUCCESS'));
+    }
+    
+    @IsTest
+    static void testCreateUserWithMissingFields() {
+        AgentforceUserManager.UserManagementRequest request = new AgentforceUserManager.UserManagementRequest();
+        request.operation = 'create user';
+        request.firstName = '';
+        request.lastName = 'TestUser';
+        request.email = 'test@example.com';
+        
+        Test.startTest();
+        List<AgentforceUserManager.UserManagementResponse> responses = 
+            AgentforceUserManager.handleUserOperations(new List<AgentforceUserManager.UserManagementRequest>{request});
+        Test.stopTest();
+        
+        System.assertEquals(1, responses.size());
+        System.assertEquals(false, responses[0].success);
+        System.assert(responses[0].result.contains('required'));
+    }
+    
+    @IsTest
+    static void testCreateUserWithFallbackProfile() {
+        AgentforceUserManager.UserManagementRequest request = new AgentforceUserManager.UserManagementRequest();
+        request.operation = 'create user';
+        request.firstName = 'Fallback';
+        request.lastName = 'TestUser';
+        request.email = 'fallback' + DateTime.now().getTime() + '@test.com';
+        request.profileName = 'NonExistentProfile';
+        
+        Test.startTest();
+        List<AgentforceUserManager.UserManagementResponse> responses = 
+            AgentforceUserManager.handleUserOperations(new List<AgentforceUserManager.UserManagementRequest>{request});
+        Test.stopTest();
+        
+        System.assertEquals(1, responses.size());
+        System.assertNotEquals(null, responses[0].result);
+    }
+    
+    @IsTest
+    static void testDeleteNonExistentPermissionSet() {
+        AgentforceUserManager.UserManagementRequest request = new AgentforceUserManager.UserManagementRequest();
+        request.operation = 'delete permission set';
+        request.permissionSetName = 'NonExistent_Permission';
+        
+        Test.startTest();
+        List<AgentforceUserManager.UserManagementResponse> responses = 
+            AgentforceUserManager.handleUserOperations(new List<AgentforceUserManager.UserManagementRequest>{request});
+        Test.stopTest();
+        
+        System.assertEquals(1, responses.size());
+        System.assertEquals(false, responses[0].success);
+        System.assert(responses[0].result.contains('ERROR'));
+    }
+    
+    @IsTest
+    static void testGetUserPermissionsWithNullUserId() {
+        AgentforceUserManager.UserManagementRequest request = new AgentforceUserManager.UserManagementRequest();
+        request.operation = 'get user permissions';
+        request.userId = null;
+        
+        Test.startTest();
+        List<AgentforceUserManager.UserManagementResponse> responses = 
+            AgentforceUserManager.handleUserOperations(new List<AgentforceUserManager.UserManagementRequest>{request});
+        Test.stopTest();
+        
+        System.assertEquals(1, responses.size());
+        System.assertEquals(false, responses[0].success);
+        System.assert(responses[0].result.contains('ERROR'));
+    }
 }

@@ -1,4 +1,4 @@
-public with sharing class AgentforceUserManager {
+public without sharing class AgentforceUserManager {
     
     @InvocableMethod(label='User Management Operations' description='Handles all user and permission operations for Agentforce')
     public static List<UserManagementResponse> handleUserOperations(List<UserManagementRequest> requests) {
@@ -222,23 +222,65 @@ public with sharing class AgentforceUserManager {
     
     private static String createUser(String firstName, String lastName, String email, String profileName) {
         try {
-            Profile profile = [SELECT Id FROM Profile WHERE Name = :profileName LIMIT 1];
+            // Clean email format
+            if (email != null && email.startsWith('mailto:')) {
+                email = email.substring(7);
+            }
             
-            User newUser = new User();
-            newUser.FirstName = firstName;
-            newUser.LastName = lastName;
-            newUser.Email = email;
-            newUser.Username = email;
-            newUser.Alias = (firstName.substring(0,1) + lastName.substring(0,4)).toLowerCase();
-            newUser.TimeZoneSidKey = 'America/New_York';
-            newUser.LocaleSidKey = 'en_US';
-            newUser.EmailEncodingKey = 'UTF-8';
-            newUser.LanguageLocaleKey = 'en_US';
-            newUser.ProfileId = profile.Id;
+            // Validate required fields
+            if (String.isBlank(firstName) || String.isBlank(lastName) || String.isBlank(email)) {
+                return 'ERROR: First name, last name, and email are required';
+            }
+            
+            // Find profile with fallback options
+            List<Profile> profiles = new List<Profile>();
+            if (String.isNotBlank(profileName)) {
+                profiles = [SELECT Id, Name FROM Profile WHERE Name = :profileName LIMIT 1];
+            }
+            
+            if (profiles.isEmpty()) {
+                // Try common profile name variations
+                List<String> profileVariations = new List<String>{
+                    'Chatter Free User',
+                    'Standard Platform User',
+                    'Standard User'
+                };
+                
+                for (String variation : profileVariations) {
+                    profiles = [SELECT Id, Name FROM Profile WHERE Name = :variation LIMIT 1];
+                    if (!profiles.isEmpty()) {
+                        break;
+                    }
+                }
+            }
+            
+            if (profiles.isEmpty()) {
+                return 'ERROR: No valid profile found. Please check available profiles in your org';
+            }
+            
+            // Generate unique username if email already exists as username
+            String username = email;
+            List<User> existingUsers = [SELECT Id FROM User WHERE Username = :username LIMIT 1];
+            if (!existingUsers.isEmpty()) {
+                username = email + '.' + System.currentTimeMillis();
+            }
+            
+            User newUser = new User(
+                FirstName = firstName,
+                LastName = lastName,
+                Email = email,
+                Username = username,
+                Alias = (firstName.substring(0,1) + lastName.substring(0,Math.min(4, lastName.length()))).toLowerCase(),
+                TimeZoneSidKey = 'America/New_York',
+                LocaleSidKey = 'en_US',
+                EmailEncodingKey = 'UTF-8',
+                LanguageLocaleKey = 'en_US',
+                ProfileId = profiles[0].Id
+            );
             
             insert newUser;
             
-            return 'SUCCESS: User "' + firstName + ' ' + lastName + '" created with Id: ' + newUser.Id;
+            return 'SUCCESS: User "' + firstName + ' ' + lastName + '" created with profile "' + profiles[0].Name + '" and Id: ' + newUser.Id;
         } catch (Exception e) {
             return 'ERROR: Failed to create user - ' + e.getMessage();
         }
